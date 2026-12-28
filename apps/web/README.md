@@ -33,25 +33,26 @@ npm test -w @bakesbymom/web
 
 ## Where things live
 
-| File                                 | What                                                                                                                                               |
-| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/content/bakery.ts`              | The bakery's details: WhatsApp number, Instagram, place, time slots, cake sizes, the ten flavours, add-ons                                         |
-| `src/content/catalog.ts`             | Cakes by occasion, read live from the D1 database, with prices (₹ a pound, listed weight, listed price)                                            |
-| `src/content/treats.ts`              | The seven treat types and their items, smallest orders, "make it yours" options, and each type's page (`showcase`: its color, headline and photos) |
-| `src/content/order.ts`               | The WhatsApp order messages and the price for other sizes (per-pound rate)                                                                         |
-| `src/content/assistant.ts`           | The "Ask Mom" cake assistant, rebuilt from the old site's rules over the same catalog                                                              |
-| `src/content/site.tsx`               | Nav, footer and the how-to-order steps (and the FAQ and reviews, kept for Storybook)                                                               |
-| `src/content/samples.tsx`            | Sample content for Storybook-only demos; nothing in it is on the website                                                                           |
-| `src/sections/blocks.tsx`            | Every page section. Storybook's _Sections_ and _Pages_ stories import these same files                                                             |
-| `src/sections/story.tsx`             | Our story: a letter from Mom, her kitchen and the case of cakes, her promises as a menu card (styles in `story.css`)                               |
-| `src/sections/mom-kitchen.tsx`       | The kitchen on Our story: Mom and two girls as cut-outs behind the counter (`public/kitchen`), with a pause button and a still for reduced motion  |
-| `src/sections/mom-kitchen-puppet.ts` | How they move: the shader that bends the cut-out like a paper puppet, and the 12-second baking timeline                                            |
-| `src/sections/home.tsx`              | The home page sections (spec: [`landing-page.md`](../../design/board/sections/landing-page.md))                                                    |
-| `src/sections/reels.tsx`             | The Instagram reels in the hero's card; the list of reels is in `src/content/instagram.ts`                                                         |
-| `src/sections/fx.tsx`                | The big scroll scenes: the flavour deck, the curved sign-off (off the home page, kept) and the footer word                                         |
-| `src/sections/order-rail.tsx`        | How to order as a ride sideways: the section pins and its panels slide past (styles in `order-rail.css`)                                           |
-| `src/fx/`                            | The motion layer: GSAP and ScrollTrigger with Lenis, shared effects, sprinkles (spec: [`motion.md`](../../design/board/sections/motion.md))        |
-| `src/pages/`                         | The pages and the shared order form fields                                                                                                         |
+| File                                | What                                                                                                                                               |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/content/bakery.ts`             | The bakery's details: WhatsApp number, Instagram, place, time slots, cake sizes, the ten flavours, add-ons                                         |
+| `src/content/catalog.ts`            | Cakes by occasion, read live from the D1 database, with prices (₹ a pound, listed weight, listed price)                                            |
+| `src/content/treats.ts`             | The seven treat types and their items, smallest orders, "make it yours" options, and each type's page (`showcase`: its color, headline and photos) |
+| `src/content/order.ts`              | The WhatsApp order messages and the price for other sizes (per-pound rate)                                                                         |
+| `src/content/assistant.ts`          | The "Ask Mom" cake assistant, rebuilt from the old site's rules over the same catalog                                                              |
+| `src/content/site.tsx`              | Nav, footer and the how-to-order steps (and the FAQ and reviews, kept for Storybook)                                                               |
+| `src/content/samples.tsx`           | Sample content for Storybook-only demos; nothing in it is on the website                                                                           |
+| `src/sections/blocks.tsx`           | Every page section. Storybook's _Sections_ and _Pages_ stories import these same files                                                             |
+| `src/sections/story.tsx`            | Our story: a letter from Mom, her kitchen and the case of cakes, her promises as a menu card (styles in `story.css`)                               |
+| `src/sections/mom-kitchen.tsx`      | The kitchen on Our story: Mom and two girls as cut-outs behind the counter (`public/kitchen`), with a pause button and a still for reduced motion  |
+| `src/sections/mom-kitchen-rig.ts`   | Their puppets: meshes with necks, shoulders, elbows and wrists, cut from the sheet that `mom-kitchen-parts.json` maps                              |
+| `src/sections/mom-kitchen-story.ts` | What they do: the 16-second timeline of rolling, stirring, cutting stars and a dab of batter on the nose                                           |
+| `src/sections/home.tsx`             | The home page sections (spec: [`landing-page.md`](../../design/board/sections/landing-page.md))                                                    |
+| `src/sections/reels.tsx`            | The Instagram reels in the hero's card; the list of reels is in `src/content/instagram.ts`                                                         |
+| `src/sections/fx.tsx`               | The big scroll scenes: the flavour deck, the curved sign-off (off the home page, kept) and the footer word                                         |
+| `src/sections/order-rail.tsx`       | How to order as a ride sideways: the section pins and its panels slide past (styles in `order-rail.css`)                                           |
+| `src/fx/`                           | The motion layer: GSAP and ScrollTrigger with Lenis, shared effects, sprinkles (spec: [`motion.md`](../../design/board/sections/motion.md))        |
+| `src/pages/`                        | The pages and the shared order form fields                                                                                                         |
 
 ## Keeping it up to date
 

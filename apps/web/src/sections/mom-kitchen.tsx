@@ -1,17 +1,17 @@
 /**
- * "Fresh from Mom's oven": Mom and two girls baking behind the shop counter, as paper cut-outs with the same cream
- * edge as the cakes. The bigger girl rolls the dough, the smaller one cuts stars that hop to the plate, and Mom
- * conducts with her spoon (mom-kitchen-puppet.ts). It plays only on screen; for reduced motion it is a still picture.
+ * "Fresh from Mom's oven": Mom and two girls baking behind the shop counter, as paper puppets with the same cream
+ * edge as the cakes (mom-kitchen-rig.ts), acting out a small story (mom-kitchen-story.ts). It plays only on screen;
+ * for reduced motion it is a still picture.
  */
 import { useEffect, useRef, useState } from 'react';
 import { motionAllowed } from '../fx/gsap';
 import './mom-kitchen.css';
 
-/** Where each star lands, and how far that is from the cutter, in hundredths of a star. */
+/** Where the stars land on the plate. */
 const stars = [
-  { left: 520, top: 340, x: 238, y: 63 },
-  { left: 558, top: 338, x: 333, y: 57 },
-  { left: 540, top: 351, x: 288, y: 100 },
+  { left: 520, top: 340 },
+  { left: 558, top: 338 },
+  { left: 540, top: 351 },
 ];
 
 const place = (left: number, top: number, width: number) =>
@@ -42,12 +42,15 @@ export function MomKitchen() {
     let gone = false;
     let tidy = () => {};
     const start = async () => {
-      const { puppet, baking } = await import('./mom-kitchen-puppet');
+      const [{ puppets }, { kitchenStory }] = await Promise.all([
+        import('./mom-kitchen-rig'),
+        import('./mom-kitchen-story'),
+      ]);
       if (gone || !scene.current || !canvas.current) return;
-      const family = await puppet(canvas.current);
+      const family = await puppets(canvas.current);
       if (!family) return;
       if (gone || !scene.current) return family.destroy();
-      const round = baking(scene.current, family.draw);
+      const round = kitchenStory(scene.current, family.draw);
       round.progress(0.001);
       player.current = { play: () => round.play(), pause: () => round.pause() };
       tidy = () => {
@@ -88,7 +91,7 @@ export function MomKitchen() {
       <div
         className="kitchen__scene"
         role="img"
-        aria-label="Mom laughs behind the bakery counter with a wooden spoon in her hand, while two girls roll out dough and cut star cookies beside her."
+        aria-label="Behind the bakery counter one girl rolls out dough and another cuts star cookies, while Mom dabs batter on a nose and they all laugh."
       >
         <div className="kitchen__window" />
         <div className="kitchen__shelf kitchen__shelf--left">
@@ -102,14 +105,11 @@ export function MomKitchen() {
         <div className="kitchen__counter" />
         <img className="kitchen__thing" style={place(4, 140, 134)} src="/collage/sticker-cherry-cake.webp" alt="" />
         <img className="kitchen__thing" style={place(640, 150, 158)} src="/collage/sticker-drip-cake.webp" alt="" />
-        <img className="kitchen__thing kitchen__bowl" style={place(112, 268, 104)} src="/kitchen/bowl.webp" alt="" />
-        <div className="kitchen__family" style={place(200, 14, 416)}>
-          <img className="kitchen__arm" src="/kitchen/arm.webp" alt="" />
+        <div className="kitchen__family" style={place(180, 6, 456)}>
           <img src="/kitchen/family.webp" alt="" />
           <canvas ref={canvas} />
         </div>
-        <img className="kitchen__thing" style={place(196, 334, 124)} src="/kitchen/pin.webp" alt="" />
-        <img className="kitchen__thing" style={place(622, 352, 122)} src="/kitchen/whisk.webp" alt="" />
+        <img className="kitchen__thing" style={place(98, 350, 122)} src="/kitchen/whisk.webp" alt="" />
         <svg className="kitchen__thing" style={place(506, 344, 106)} viewBox="0 0 106 48">
           <ellipse cx="53" cy="26" rx="52" ry="21" fill="#b8566a" opacity=".35" />
           <ellipse cx="53" cy="23" rx="52" ry="21" fill="#fffaf0" />
@@ -121,8 +121,8 @@ export function MomKitchen() {
             key={star.left}
             className="kitchen__thing kitchen__star"
             style={place(star.left, star.top, 40)}
-            data-x={star.x}
-            data-y={star.y}
+            data-x={star.left + 20}
+            data-y={star.top + 15}
             src="/kitchen/star.webp"
             alt=""
           />

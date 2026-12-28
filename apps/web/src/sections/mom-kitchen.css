@@ -11,7 +11,7 @@
 }
 
 .kitchen__scene {
-  --u: min(0.25cqw, 0.65px + 0.066cqw, 2px);
+  --u: min(0.236cqw, 0.65px + 0.066cqw, 2px);
 
   position: relative;
   height: calc(420 * var(--u));
@@ -95,7 +95,7 @@
 }
 
 .kitchen__family {
-  aspect-ratio: 416 / 376;
+  aspect-ratio: 456 / 386;
 }
 
 .kitchen__family > * {
@@ -103,14 +103,6 @@
   inset: 0;
   width: 100%;
   height: 100%;
-}
-
-/* 84 by 112 at (316, 170) */
-.kitchen__family > .kitchen__arm {
-  left: 27.885%;
-  top: 41.489%;
-  width: 20.192%;
-  height: 29.787%;
 }
 
 .kitchen__family canvas,
@@ -144,12 +136,6 @@
 
 .kitchen__heart--pink {
   fill: #ee8fa0;
-}
-
-@container (max-width: 480px) {
-  .kitchen__bowl {
-    display: none;
-  }
 }
 
 .kitchen__pause {

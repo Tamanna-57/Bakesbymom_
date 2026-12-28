@@ -2,8 +2,9 @@
  * Our story, short, after three references:
  * - a letter from Mom on linen paper with red-and-olive flourishes, a script title, little photo squares,
  *   postage stamps and a wax seal (the "Dawning Drift" tri-fold flyer);
- * - painted dessert stickers on a silver tray over pink polka dots, with a lettered key in an oval on
- *   blue pinstripes (the "Sweet Rise Surprises" poster);
+ * - Mom and her children baking in their kitchen (mom-kitchen.tsx) on pink polka dots, the painted dessert
+ *   stickers in the counter's glass case, with a lettered key in an oval on blue pinstripes (the key is from the
+ *   "Sweet Rise Surprises" poster);
  * - her promises as a menu card on a red gingham border, with hairline rules and stickers for pictures
  *   (the "desserts & Pastries" menu).
  * The painted stickers (public/collage/paint-*.webp) are original art generated in Canva Dream Lab.
@@ -11,6 +12,7 @@
 import { Button, Doodle } from '@bakesbymom/ui';
 import { bakery } from '../content/bakery';
 import { orderLink } from '../content/site';
+import { MomKitchen } from './mom-kitchen';
 import './story.css';
 
 const external = { target: '_blank', rel: 'noreferrer' } as const;
@@ -114,7 +116,7 @@ export function StoryLetter() {
   );
 }
 
-/* 2. The tray ------------------------------------------------------------- */
+/* 2. Mom's kitchen --------------------------------------------------------- */
 
 const tray = [
   { key: 'A', sticker: 'paint-teacake', name: 'Vanilla tea cake', note: 'a strawberry on top' },
@@ -123,29 +125,11 @@ const tray = [
   { key: 'D', sticker: 'paint-jar-cake', name: 'Jar cakes', note: 'tied with a bow' },
   { key: 'E', sticker: 'paint-cupcake', name: 'Cupcakes', note: 'a cherry on each' },
 ];
-const TILT = [-4, 3, -3, 4, -2];
 
-/** Sprinkles on the paper: [left %, top %, turn, colour]. */
-const SPRINKLES: [number, number, number, string][] = [
-  [8, 6, 30, 'pink'],
-  [30, 3, -20, 'blue'],
-  [55, 8, 60, 'butter'],
-  [76, 4, 10, 'pink'],
-  [94, 18, -40, 'blue'],
-  [20, 47, 80, 'butter'],
-  [48, 50, -30, 'pink'],
-  [72, 46, 20, 'blue'],
-  [96, 62, 70, 'butter'],
-  [4, 86, -10, 'blue'],
-  [34, 94, 40, 'pink'],
-  [62, 92, -60, 'butter'],
-  [86, 95, 15, 'pink'],
-];
-
-export function StoryTray() {
+export function StoryKitchen() {
   return (
     <section className="story-tray" aria-labelledby="tray-title">
-      <div className="story-tray__top">
+      <div className="story-tray__wall">
         <h2 id="tray-title" className="story-tray__title">
           <svg viewBox="0 0 1000 230" role="img" aria-label="Fresh from Mom's oven">
             <path id="story-tray-arc" d="M40 215Q500 15 960 215" fill="none" />
@@ -156,27 +140,20 @@ export function StoryTray() {
             </text>
           </svg>
         </h2>
-        <div className="story-tray__tray">
-          <div className="story-tray__paper">
-            {SPRINKLES.map(([x, y, r, tone]) => (
-              <span
-                key={`${x}-${y}`}
-                className={`story-tray__sprinkle story-tray__sprinkle--${tone}`}
-                style={{ left: `${x}%`, top: `${y}%`, rotate: `${r}deg` }}
-                aria-hidden="true"
-              />
+        <MomKitchen />
+      </div>
+      <div className="kitchen-case">
+        <div className="kitchen-case__glass">
+          <ul className="kitchen-case__cakes">
+            {tray.map((cake) => (
+              <li key={cake.key}>
+                <img src={`/collage/${cake.sticker}.webp`} alt={`${cake.name}, ${cake.note}`} loading="lazy" />
+                <span className="story-tray__key" aria-hidden="true">
+                  {cake.key}.
+                </span>
+              </li>
             ))}
-            <ul className="story-tray__cakes">
-              {tray.map((cake, i) => (
-                <li key={cake.key} style={{ rotate: `${TILT[i]}deg` }}>
-                  <img src={`/collage/${cake.sticker}.webp`} alt={`${cake.name}, ${cake.note}`} loading="lazy" />
-                  <span className="story-tray__key" aria-hidden="true">
-                    {cake.key}.
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          </ul>
         </div>
       </div>
       <div className="story-tray__bottom">
@@ -185,11 +162,11 @@ export function StoryTray() {
             <path id="story-oval-arc" d="M60 100Q400 0 740 100" fill="none" />
             <text>
               <textPath href="#story-oval-arc" startOffset="50%" textAnchor="middle">
-                What&rsquo;s on the tray today?
+                What&rsquo;s in the case today?
               </textPath>
             </text>
           </svg>
-          <ol className="story-tray__list" aria-label="What's on the tray today?">
+          <ol className="story-tray__list" aria-label="What's in the case today?">
             {tray.map((cake) => (
               <li key={cake.key}>
                 <span aria-hidden="true">{cake.key}.</span> {cake.name}, {cake.note}

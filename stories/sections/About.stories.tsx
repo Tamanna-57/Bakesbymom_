@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { MeetMomSection, OrbitSection, ValuesRow, AboutCardSection } from '../../apps/web/src/sections/blocks';
-import { StoryLetter, StoryMenu, StoryTray } from '../../apps/web/src/sections/story';
+import { StoryLetter, StoryMenu, StoryKitchen } from '../../apps/web/src/sections/story';
 import { fromBoard } from './ref';
 
 const meta = {
@@ -10,7 +10,7 @@ const meta = {
     docs: {
       description: {
         component: fromBoard(
-          "**Lead: pin 05 (Pretty OK Studios), \"Meet Elia\".** Mom's photo in a scalloped frame on a polka-dot square, beside a tilted note with a candy-stripe border, signed in script (the signature idea is pin 03's). The About page itself is `sections/story.tsx` (a letter, a tray of Mom's cakes and a menu card, after three posters); the **orbit** from pin 01 is kept here as an alternate; the **values** are pin 05's two cards; the **about card** with halftone cherries is pin 16's.",
+          "**Lead: pin 05 (Pretty OK Studios), \"Meet Elia\".** Mom's photo in a scalloped frame on a polka-dot square, beside a tilted note with a candy-stripe border, signed in script (the signature idea is pin 03's). The About page itself is `sections/story.tsx` (a letter, Mom's kitchen with her cakes in a glass case and a menu card, after three posters); the **orbit** from pin 01 is kept here as an alternate; the **values** are pin 05's two cards; the **about card** with halftone cherries is pin 16's.",
           ['05', '01', '16', '03'],
           'about.md',
         ),
@@ -25,8 +25,8 @@ type Story = StoryObj<typeof meta>;
 /** Our story, 1: a letter from Mom on linen, with flourishes, stamps and a wax seal (the "Dawning Drift" flyer). */
 export const Letter: Story = { render: () => <StoryLetter /> };
 
-/** Our story, 2: Mom's cakes as stickers on a silver tray, with the key in an oval (the "Sweet Rise" poster). */
-export const Tray: Story = { render: () => <StoryTray /> };
+/** Our story, 2: Mom and her children baking in their kitchen, her cakes in the glass case below, with the key in an oval. */
+export const Kitchen: Story = { render: () => <StoryKitchen /> };
 
 /** Our story, 3: her promises as a menu card on red gingham (the "desserts & Pastries" menu). */
 export const Menu: Story = { render: () => <StoryMenu /> };

@@ -1,4 +1,4 @@
-/* Our story (story.tsx): a letter on linen, Mom's cakes on a tray, her promises as a menu card. */
+/* Our story (story.tsx): a letter on linen, Mom's kitchen and her cakes, her promises as a menu card. */
 
 .story-letter,
 .story-letter__card,
@@ -411,10 +411,10 @@
   }
 }
 
-/* 2. The tray (the "Sweet Rise Surprises" poster) ------------------------------------------ */
+/* 2. Mom's kitchen: the title, and the key under the case ----------------------------- */
 
-.story-tray__top {
-  padding: clamp(2.5rem, 5vw, 4rem) var(--bbm-layout-gutter) clamp(3rem, 6vw, 5rem);
+.story-tray__wall {
+  padding-top: clamp(2.5rem, 5vw, 4rem);
   background-color: #f6dcdc;
   background-image:
     radial-gradient(circle, rgb(143 91 56 / 0.55) 0 3.5px, transparent 4px),
@@ -427,6 +427,7 @@
 
 .story-tray__title {
   margin: 0;
+  padding: 0 var(--bbm-layout-gutter);
 }
 
 .story-tray__title svg {
@@ -445,126 +446,6 @@
   stroke-linejoin: round;
   paint-order: stroke;
   filter: drop-shadow(0 3px 2px rgb(50 24 11 / 0.2));
-}
-
-/* A silver tray with two handles */
-.story-tray__tray {
-  position: relative;
-  max-width: 60rem;
-  margin: clamp(-0.5rem, -1vw, 0rem) auto 0;
-  padding: clamp(0.8rem, 2.2vw, 1.6rem);
-  border-radius: clamp(1.25rem, 3vw, 2rem);
-  background: linear-gradient(135deg, #f4f4f2, #b9bbbd 28%, #eeeeec 50%, #a9abad 74%, #e6e6e4);
-  box-shadow:
-    inset 0 0 0 2px rgb(255 255 255 / 0.7),
-    inset 0 2px 10px rgb(0 0 0 / 0.12),
-    0 26px 44px -20px rgb(50 24 11 / 0.5);
-}
-
-.story-tray__tray::before,
-.story-tray__tray::after {
-  content: '';
-  position: absolute;
-  top: 32%;
-  width: clamp(1.75rem, 5vw, 3.75rem);
-  height: 36%;
-  border: clamp(5px, 1vw, 10px) solid #c2c4c6;
-  box-shadow:
-    inset 0 0 0 1px rgb(255 255 255 / 0.6),
-    0 6px 10px -4px rgb(50 24 11 / 0.35);
-}
-
-.story-tray__tray::before {
-  right: 100%;
-  border-right: 0;
-  border-radius: 1.5rem 0 0 1.5rem;
-}
-
-.story-tray__tray::after {
-  left: 100%;
-  border-left: 0;
-  border-radius: 0 1.5rem 1.5rem 0;
-}
-
-/* Brown kraft paper on the tray, with sprinkles */
-.story-tray__paper {
-  position: relative;
-  padding: clamp(1rem, 3vw, 2.5rem) clamp(0.75rem, 3vw, 2.5rem);
-  border-radius: 4px;
-  background-color: #c9a37b;
-  background-image:
-    radial-gradient(rgb(255 255 255 / 0.1) 1px, transparent 1.6px),
-    radial-gradient(rgb(80 50 20 / 0.1) 1px, transparent 1.6px),
-    linear-gradient(115deg, transparent 40%, rgb(255 255 255 / 0.08) 50%, transparent 60%);
-  background-size:
-    7px 7px,
-    11px 11px,
-    100% 100%;
-  background-position:
-    0 0,
-    3px 5px,
-    0 0;
-  box-shadow: 0 2px 6px rgb(50 24 11 / 0.3);
-  rotate: -0.8deg;
-}
-
-.story-tray__sprinkle {
-  position: absolute;
-  width: 1.1rem;
-  height: 0.28rem;
-  border-radius: 1rem;
-  opacity: 0.9;
-}
-
-.story-tray__sprinkle--pink {
-  background: #f3a9b6;
-}
-
-.story-tray__sprinkle--blue {
-  background: #9fc3e2;
-}
-
-.story-tray__sprinkle--butter {
-  background: #f2d27a;
-}
-
-.story-tray__cakes {
-  position: relative;
-  display: grid;
-  /* Five stickers: three on top, two below sitting in the gaps, like a tray laid by hand */
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: clamp(0.75rem, 3vw, 2.5rem) clamp(0.5rem, 2.5vw, 2.5rem);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.story-tray__cakes li {
-  position: relative;
-  grid-column: span 2;
-  display: grid;
-  place-items: center;
-  transition:
-    scale 300ms var(--bbm-motion-easing-out),
-    rotate 300ms var(--bbm-motion-easing-out);
-}
-
-.story-tray__cakes li:nth-child(4) {
-  grid-column: 2 / span 2;
-}
-
-.story-tray__cakes img {
-  width: 100%;
-  max-height: 15rem;
-  object-fit: contain;
-  filter: drop-shadow(0 8px 8px rgb(50 24 11 / 0.3));
-}
-
-@media (hover: hover) {
-  .story-tray__cakes li:hover {
-    scale: 1.05;
-    rotate: 0deg !important;
-  }
 }
 
 .story-tray__key {
@@ -645,19 +526,6 @@
 }
 
 @media (max-width: 640px) {
-  /* Two by two, the fifth centred underneath */
-  .story-tray__cakes {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .story-tray__cakes li:nth-child(4) {
-    grid-column: span 2;
-  }
-
-  .story-tray__cakes li:nth-child(5) {
-    grid-column: 2 / span 2;
-  }
-
   .story-tray__oval {
     border-radius: 2.5rem;
   }
@@ -864,9 +732,5 @@
 @media (prefers-reduced-motion: reduce) {
   .story-sparkle {
     animation: none;
-  }
-
-  .story-tray__cakes li {
-    transition: none;
   }
 }

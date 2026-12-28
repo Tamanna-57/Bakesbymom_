@@ -1,25 +1,155 @@
-/* Mom's kitchen (mom-kitchen.tsx): the living picture above the cakes on Our story. */
+/* Mom's kitchen (mom-kitchen.tsx): the family behind the counter on Our story, and the glass case under it. */
 
-/* Twice as wide as it is high; on a phone the sides fall away and the family stays. */
+/*
+ * Everything in the scene is placed in the drawing's own units (--x, --y, --w), and --u is the size of one unit.
+ * The family stands in the middle (x = 408); on a phone they fill the width and the shelves fall outside it.
+ */
 .kitchen {
+  container-type: inline-size;
   position: relative;
-  aspect-ratio: 2 / 1;
-  min-height: 23rem;
-  max-height: 60rem;
-  width: 100%;
-  margin-top: clamp(0.75rem, 2vw, 1.75rem);
   overflow: hidden;
-  border-top: 6px solid #fffaf0;
 }
 
-.kitchen__film {
+.kitchen__scene {
+  --u: min(0.25cqw, 0.65px + 0.066cqw, 2px);
+
+  position: relative;
+  height: calc(420 * var(--u));
+}
+
+.kitchen__scene > * {
+  position: absolute;
+  left: calc(50% + (var(--x) - 408) * var(--u));
+  top: calc((var(--y) + 14) * var(--u));
+  width: calc(var(--w) * var(--u));
+}
+
+.kitchen__thing {
+  height: auto;
+}
+
+/* An arched window in the home page's blue stripes, with a cherry frame */
+.kitchen__scene > .kitchen__window {
+  --x: 222;
+  --y: -8;
+  --w: 372;
+
+  box-sizing: border-box;
+  height: calc(340 * var(--u));
+  border: calc(5 * var(--u)) solid #8f1737;
+  border-radius: calc(186 * var(--u)) calc(186 * var(--u)) 0 0;
+  background: repeating-linear-gradient(
+    90deg,
+    #c5d7ea 0 calc(25.86 * var(--u)),
+    #fffaf0 calc(25.86 * var(--u)) calc(51.72 * var(--u))
+  );
+  box-shadow:
+    0 0 0 calc(5 * var(--u)) #fffaf0,
+    0 calc(6 * var(--u)) calc(14 * var(--u)) calc(4 * var(--u)) rgb(106 44 40 / 0.18);
+}
+
+.kitchen__scene > .kitchen__counter {
+  inset: calc(331 * var(--u)) 0 0;
+  width: auto;
+  border-top: calc(3 * var(--u)) solid #fffaf0;
+  background:
+    radial-gradient(closest-side, rgb(255 250 240 / 0.75), transparent) 50% 88% / calc(420 * var(--u))
+      calc(40 * var(--u)) no-repeat,
+    linear-gradient(#e6a0a9, #eeb3b9);
+}
+
+/* A shelf with a lace edge, on each side of the window */
+.kitchen__scene > .kitchen__shelf {
+  --y: 32;
+  --w: 176;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: calc(12 * var(--u));
+  height: calc(82 * var(--u));
+  border-bottom: calc(6 * var(--u)) solid #fffaf0;
+  filter: drop-shadow(0 3px 3px rgb(106 44 40 / 0.18));
+}
+
+.kitchen__shelf--left {
+  --x: 8;
+}
+
+.kitchen__shelf--right {
+  --x: 632;
+}
+
+.kitchen__shelf::after {
+  content: '';
+  position: absolute;
+  inset: calc(100% + 5 * var(--u)) 0 auto;
+  height: calc(9 * var(--u));
+  background: radial-gradient(circle at 50% 0, #fffaf0 calc(7.4 * var(--u)), transparent calc(7.9 * var(--u))) 50% 0 /
+    calc(16 * var(--u)) 100% repeat-x;
+}
+
+.kitchen__shelf img {
+  height: calc(76 * var(--u));
+  width: auto;
+}
+
+.kitchen__family {
+  aspect-ratio: 416 / 376;
+}
+
+.kitchen__family > * {
   position: absolute;
   inset: 0;
-  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 55% 30%;
+}
+
+/* 84 by 112 at (316, 170) */
+.kitchen__family > .kitchen__arm {
+  left: 27.885%;
+  top: 41.489%;
+  width: 20.192%;
+  height: 29.787%;
+}
+
+.kitchen__family canvas,
+.kitchen[data-live='true'] .kitchen__family img {
+  visibility: hidden;
+}
+
+.kitchen[data-live='true'] .kitchen__family canvas {
+  visibility: visible;
+}
+
+.kitchen__puff i {
+  position: absolute;
+  inset: 0 auto auto;
+  width: calc(12 * var(--u));
+  height: calc(12 * var(--u));
+  border-radius: 50%;
+  background: #fffaf0;
+  visibility: hidden;
+}
+
+.kitchen__heart {
+  fill: #c8283f;
+  stroke: #fffaf0;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  overflow: visible;
+  visibility: hidden;
+}
+
+.kitchen__heart--pink {
+  fill: #ee8fa0;
+}
+
+@container (max-width: 480px) {
+  .kitchen__bowl {
+    display: none;
+  }
 }
 
 .kitchen__pause {

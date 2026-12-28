@@ -1,59 +1,33 @@
 /* Mom's kitchen (mom-kitchen.tsx): the living picture above the cakes on Our story. */
 
+/* The camera always sees the same height of the room, and as much of its width as the band has. */
 .kitchen {
   position: relative;
+  height: clamp(23rem, 50vw, 52rem);
   margin-top: -3.5vw;
   overflow: hidden;
 }
 
-/* The picture is 2:1. Walls, tiles and the counter are drawn far past its sides, so they fill any screen. */
-.kitchen__stage {
-  position: relative;
-  left: 50%;
-  /* On a phone, close in on Mom and the children */
-  width: max(100%, min(200vw, 58rem));
-  max-width: 100rem;
-  aspect-ratio: 2 / 1;
-  translate: -50% 0;
-}
-
-.kitchen__layer {
+.kitchen__still,
+.kitchen__canvas {
   position: absolute;
   inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
-  overflow: visible;
 }
 
-.kitchen__grain {
-  opacity: 0.17;
-  pointer-events: none;
+.kitchen__still {
+  object-fit: cover;
 }
 
-.kitchen__label,
-.kitchen__crayon,
-.kitchen__timer {
-  font-family: var(--bbm-font-family-display);
-  font-size: 19px;
-  font-style: italic;
-  fill: var(--bbm-color-brown-700);
+.kitchen__canvas,
+.kitchen[data-live='true'] .kitchen__still {
+  opacity: 0;
 }
 
-.kitchen__label--bag {
-  font-size: 21px;
-  fill: #fffaf0;
-}
-
-.kitchen__crayon {
-  font-size: 18px;
-  fill: #c1272d;
-}
-
-.kitchen__timer {
-  font-family: var(--bbm-font-family-body);
-  font-size: 15px;
-  font-style: normal;
-  fill: #ffcf7a;
+.kitchen[data-live='true'] .kitchen__canvas {
+  opacity: 1;
 }
 
 .kitchen__pause {
@@ -81,157 +55,11 @@
   outline-offset: 3px;
 }
 
-/* The room's own small movements */
-.kitchen__steam {
-  opacity: 0.6;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .kitchen :is(.kitchen__bulb, .kitchen__tree, .kitchen__kite, .kitchen__curtain, .kitchen__plant, .kitchen__tail) {
-    transform-box: fill-box;
-    animation: kitchen-sway 4s ease-in-out infinite alternate;
-  }
-
-  .kitchen .kitchen__bulb {
-    animation: kitchen-twinkle 3.5s ease-in-out infinite;
-  }
-
-  .kitchen__tree,
-  .kitchen__plant {
-    --sway: 2.5deg;
-    transform-origin: 50% 100%;
-  }
-
-  .kitchen .kitchen__kite {
-    animation: kitchen-kite 7s ease-in-out infinite alternate;
-  }
-
-  .kitchen__curtain {
-    --sway: 2deg;
-    transform-origin: 0 0;
-  }
-
-  .kitchen__curtain--r {
-    --sway: -2deg;
-    transform-origin: 100% 0;
-  }
-
-  .kitchen .kitchen__tail {
-    --sway: 14deg;
-    transform-origin: 0 100%;
-    animation-duration: 1.8s;
-  }
-
-  .kitchen__cat-eyes {
-    transform-box: fill-box;
-    transform-origin: 50% 50%;
-    animation: kitchen-blink 5s linear infinite;
-  }
-
-  .kitchen__minute {
-    animation: kitchen-turn 60s linear infinite;
-  }
-
-  .kitchen__fire {
-    animation: kitchen-twinkle 2.6s ease-in-out infinite;
-  }
-
-  .kitchen__rise {
-    transform-box: fill-box;
-    transform-origin: 50% 100%;
-    animation: kitchen-rise 15s ease-in-out infinite;
-  }
-
-  .kitchen__steam path {
-    animation: kitchen-steam 3.4s ease-out infinite;
-  }
-
-  .kitchen__steam path:last-child {
-    animation-delay: -1.7s;
-  }
-
-  .kitchen:not([data-playing='true']) * {
-    animation-play-state: paused !important;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .kitchen__pause {
-    display: none;
-  }
-}
-
-@keyframes kitchen-sway {
-  from {
-    transform: rotate(calc(var(--sway, 2deg) * -0.6));
-  }
-  to {
-    transform: rotate(var(--sway, 2deg));
-  }
-}
-
-@keyframes kitchen-twinkle {
-  50% {
-    opacity: 0.6;
-  }
-}
-
-@keyframes kitchen-kite {
-  from {
-    transform: translate(-14px, 10px) rotate(-7deg);
-  }
-  to {
-    transform: translate(26px, -8px) rotate(9deg);
-  }
-}
-
-@keyframes kitchen-blink {
-  0%,
-  94%,
-  100% {
-    transform: scaleY(1);
-  }
-  97% {
-    transform: scaleY(0.1);
-  }
-}
-
-@keyframes kitchen-turn {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes kitchen-rise {
-  0%,
-  100% {
-    transform: scaleY(0.72);
-  }
-  55%,
-  85% {
-    transform: scaleY(1.06);
-  }
-}
-
-@keyframes kitchen-steam {
-  0% {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  35% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-22px);
-  }
-}
-
 /* The glass case under the counter, with today's cakes in it */
 .kitchen-case {
   position: relative;
   padding: clamp(1.9rem, 3.4vw, 2.75rem) var(--bbm-layout-gutter) clamp(1.5rem, 3vw, 2.5rem);
-  background: #eeb0b8;
+  background: #f6b5b8;
 }
 
 /* A lace edge hanging from the counter */

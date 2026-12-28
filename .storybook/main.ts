@@ -16,7 +16,12 @@ const config: StorybookConfig = {
   framework: '@storybook/react-vite',
   // The Pinterest references power the moodboard page. They're served relative to the
   // Storybook root, so the page also works when hosted under a sub-path.
-  staticDirs: [{ from: '../pinterest', to: '/pinterest' }],
+  staticDirs: [
+    { from: '../pinterest', to: '/pinterest' },
+    // Our story's kitchen, and the painted cakes in its glass case
+    { from: '../apps/web/public/models', to: '/models' },
+    { from: '../apps/web/public/collage', to: '/collage' },
+  ],
   typescript: {
     reactDocgen: 'react-docgen-typescript',
     reactDocgenTypescriptOptions: {

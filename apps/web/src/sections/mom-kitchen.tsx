@@ -1,12 +1,12 @@
 /**
  * "Fresh from Mom's oven", as a living picture: Mom, in her chef's whites, whisks at the counter while her daughter
- * shakes in the sprinkles and her son helps himself to a strawberry. The scene is 3D (src/kitchen) and loads only as
- * the band comes near. Until then, and for visitors who ask for reduced motion or have no WebGL, the band shows a
- * still of the same scene, framed the same way.
+ * shakes in the sprinkles and her son helps himself to a strawberry. It is a drawn picture
+ * that moves (mom-kitchen-scene.ts), loaded only as the band comes near. Until then, and for visitors who ask for
+ * reduced motion, the band shows a still of the same scene, framed the same way.
  */
 import { useEffect, useRef, useState } from 'react';
 import { motionAllowed } from '../fx/gsap';
-import type { Kitchen } from '../kitchen/scene';
+import type { Kitchen } from './mom-kitchen-scene';
 import './mom-kitchen.css';
 
 export function MomKitchen() {
@@ -35,7 +35,7 @@ export function MomKitchen() {
     let gone = false;
     let open: Kitchen | undefined;
     const resize = new ResizeObserver(() => open?.resize());
-    import('../kitchen/scene')
+    import('./mom-kitchen-scene')
       .then(({ openKitchen }) => openKitchen(el))
       .then((k) => {
         if (gone) return k.dispose();
@@ -44,7 +44,7 @@ export function MomKitchen() {
         setKitchen(k);
       })
       .catch(() => {
-        // No WebGL, or the model didn't arrive: the still stays up
+        // The pictures didn't arrive: the still stays up
       });
     return () => {
       gone = true;
@@ -60,8 +60,8 @@ export function MomKitchen() {
     <div ref={band} className="kitchen" data-live={!!kitchen}>
       <img
         className="kitchen__still"
-        src="/models/mom-kitchen.webp"
-        alt="Mom in her kitchen, in a chef's hat and white jacket, whisking a bowl of batter. Her daughter shakes sprinkles into it while her little son eyes the strawberries. A cake is rising in the pink oven behind them."
+        src="/kitchen/still.webp"
+        alt="A drawing of Mom in her kitchen, in a chef's hat and white jacket, whisking a bowl of batter with one arm round her daughter, who shakes in the sprinkles. Her little son stands by the strawberries. A cake is rising in the pink oven behind them."
       />
       <canvas ref={canvas} className="kitchen__canvas" aria-hidden="true" />
       {kitchen && (

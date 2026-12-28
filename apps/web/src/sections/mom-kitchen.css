@@ -59,7 +59,7 @@
 .kitchen-case {
   position: relative;
   padding: clamp(1.9rem, 3.4vw, 2.75rem) var(--bbm-layout-gutter) clamp(1.5rem, 3vw, 2.5rem);
-  background: #f6b5b8;
+  background: #f0babb;
 }
 
 /* A lace edge hanging from the counter */

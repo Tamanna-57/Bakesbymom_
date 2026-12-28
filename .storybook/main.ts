@@ -19,7 +19,7 @@ const config: StorybookConfig = {
   staticDirs: [
     { from: '../pinterest', to: '/pinterest' },
     // Our story's kitchen, and the painted cakes in its glass case
-    { from: '../apps/web/public/models', to: '/models' },
+    { from: '../apps/web/public/kitchen', to: '/kitchen' },
     { from: '../apps/web/public/collage', to: '/collage' },
   ],
   typescript: {
